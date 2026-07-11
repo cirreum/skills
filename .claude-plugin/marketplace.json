@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cirreum-skills",
+  "description": "Official AI coding skills for the Cirreum .NET framework.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Cirreum"
+  },
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "cirreum",
+      "displayName": "Cirreum",
+      "description": "Build applications with the Cirreum .NET framework — domain concepts, the operation/handler/Result shape, and persistence with IRepository.",
+      "version": "1.0.0",
+      "source": "./plugins/cirreum",
+      "author": {
+        "name": "Cirreum"
+      },
+      "homepage": "https://github.com/cirreum",
+      "repository": "https://github.com/cirreum/skills",
+      "license": "MIT",
+      "category": "development",
+      "tags": ["dotnet", "cirreum", "cqrs", "blazor", "aspnetcore"]
+    }
+  ]
+}

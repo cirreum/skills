@@ -1,0 +1,12 @@
+{
+  "name": "cirreum",
+  "description": "Build applications with the Cirreum .NET framework — domain concepts (operations, handlers, Result), validation, authorization, host bootstrap, and persistence with IRepository.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Cirreum"
+  },
+  "homepage": "https://github.com/cirreum",
+  "repository": "https://github.com/cirreum/skills",
+  "license": "MIT",
+  "keywords": ["dotnet", "cirreum", "cqrs", "blazor", "aspnetcore", "cosmos"]
+}
