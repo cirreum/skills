@@ -17,7 +17,8 @@ tables below are the authoritative spelling.
 | `AuthorizerBase<T>`, `Role`, `ApplicationRoles`, `AuthorizationContext<T>` | `Cirreum.Authorization` |
 | `AbstractValidator<T>` (validators) | `FluentValidation` |
 | `IRepository<T>`, `IEntity`, `BaseEntity`, `Entity`, `SoftDeleteEntity`, `[Container]`, `[PartitionKeyPath]` | `Cirreum.Persistence` |
-| `DomainApplication`, `MapApiEndpoints` | `Cirreum.Runtime` |
+| `DomainApplication`, `DomainApplicationBuilder` | `Cirreum.Runtime` |
+| `MapApiEndpoints` (endpoint mapping) | `Cirreum.Runtime.Extensions` |
 | `AddAuthentication(...)` | `Microsoft.Extensions.Hosting` |
 | `AddPersistence()` | `Microsoft.AspNetCore.Hosting` |
 
@@ -291,7 +292,7 @@ Prefer (a) in handlers you write; (b) is legitimate and relies on the documented
 - `app.UseDefaultMiddleware()` wires, in order: exception handler → forwarded headers → static
   files → routing → request timeouts → CORS → authentication → authorization → invocation
   context → output cache.
-- `app.MapApiEndpoints(prefix, api => { ... })` — `api` is a standard ASP.NET Core
+- `app.MapApiEndpoints(prefix, api => { ... })` (namespace `Cirreum.Runtime.Extensions`) — `api` is a standard ASP.NET Core
   `RouteGroupBuilder`; use `api.MapGet/MapPost/MapPut/MapPatch/MapDelete`. A returned `Result`/`Result<T>`
   is auto-mapped to HTTP by a group filter. Opt out per-endpoint with `.WithoutResultFilter()`.
 - `builder.AddAuthentication(configure?, authentication?)` — from the separate

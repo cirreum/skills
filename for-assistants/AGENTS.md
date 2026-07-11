@@ -65,6 +65,7 @@ the server to 404 / 422 / 403). Prefer no-throw handlers: use `FirstOrNullAsync`
 
 ```csharp
 using Cirreum.Runtime;
+using Cirreum.Runtime.Extensions;   // MapApiEndpoints
 
 var builder = DomainApplication.CreateBuilder(args);
 builder.AddAuthentication();     // Cirreum.Runtime.Authentication
@@ -99,7 +100,8 @@ Endpoints return `Task<Result<T>>` directly; a group filter maps the result to H
 `Cirreum.Conductor` (operations, handlers, dispatcher) · `Cirreum.Authorization.Operations`
 (`IAuthorizableOperation<T>`) · `Cirreum` (`Result`) · `Cirreum.Exceptions` · `Cirreum.Authorization`
 (`AuthorizerBase`, `Role`, `ApplicationRoles`) · `FluentValidation` (validators) · `Cirreum.Persistence`
-(`IRepository`, `Entity`, `[Container]`, `[PartitionKeyPath]`) · `Cirreum.Runtime` (`DomainApplication`).
+(`IRepository`, `Entity`, `[Container]`, `[PartitionKeyPath]`) · `Cirreum.Runtime` (`DomainApplication`) ·
+`Cirreum.Runtime.Extensions` (`MapApiEndpoints`).
 
 ## Full references
 

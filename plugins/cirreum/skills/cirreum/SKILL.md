@@ -102,6 +102,7 @@ assembly scanning and registered automatically (as **transient**) when the host 
 
 ```csharp
 using Cirreum.Runtime;
+using Cirreum.Runtime.Extensions;   // MapApiEndpoints
 
 var builder = DomainApplication.CreateBuilder(args);
 

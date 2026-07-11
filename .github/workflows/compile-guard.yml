@@ -1,0 +1,37 @@
+name: compile-guard
+
+# Builds the sample under samples/CompileGuard against the real, published Cirreum NuGet
+# packages. It is the enforcement behind "a skill that lies is worse than none": if a skill
+# example uses an API that doesn't exist — or a future Cirreum release renames one the docs
+# rely on — this build fails.
+#
+# A red build means one of two things:
+#   1. a change to the sample (or the skill examples it mirrors) uses an API that isn't real, or
+#   2. a newer Cirreum package (packages float within major 1 via `1.*`) changed the API surface.
+# Either way, the docs need attention.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC — catch drift when new Cirreum packages ship
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile skill examples against real Cirreum packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore (floats to latest Cirreum 1.x)
+        run: dotnet restore samples/CompileGuard/CompileGuard.slnx
+
+      - name: Build (drift guard)
+        run: dotnet build samples/CompileGuard/CompileGuard.slnx -c Release --no-restore

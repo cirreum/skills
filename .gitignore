@@ -8,3 +8,7 @@ Thumbs.db
 .idea/
 *.user
 *.suo
+
+# .NET build output (samples/)
+bin/
+obj/
