@@ -44,6 +44,14 @@ If you're not using the plugin system, copy any skill folder into your skills di
 
 Each skill is a self-contained folder with a `SKILL.md` (and optional `references/`).
 
+## Using these with Codex, Cursor, and other assistants
+
+The skills are packaged for Claude Code, but the knowledge is tool-neutral. For assistants that
+read the cross-tool `AGENTS.md` convention (OpenAI Codex, Cursor, Gemini CLI, and others), copy
+[`for-assistants/AGENTS.md`](for-assistants/AGENTS.md) into your project root — it's a condensed
+Cirreum guide that links out to the full references. See
+[`for-assistants/`](for-assistants/) for details.
+
 ## Versioning
 
 These skills target **Cirreum v1.0** (packages on [nuget.org/profiles/cirreum](https://www.nuget.org/profiles/cirreum)).

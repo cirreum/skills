@@ -47,6 +47,9 @@ A **skill** is a folder with a `SKILL.md` (YAML frontmatter + body) and, optiona
    skill — make it specific and trigger-rich. `name` is optional (defaults to the folder name).
 5. **State the target version.** Each skill notes the Cirreum version it targets. When the
    framework ships a new major, refresh the skill and bump the note.
+6. **Refresh the cross-tool adapter.** `for-assistants/AGENTS.md` is a condensed derivative of the
+   skills for Codex/Cursor/etc. If you change a name or signature in a skill, update that file to
+   match — the skills remain the single source of truth.
 
 ## Verifying a change
 
