@@ -1,0 +1,15 @@
+# Normalize line endings — store text as LF in the repo, check out native.
+* text=auto eol=lf
+
+# Explicit text types
+*.md      text
+*.json    text
+*.jsonc   text
+*.yaml    text
+*.yml     text
+*.cs      text
+
+# Binary assets (never munge)
+*.png     binary
+*.ico     binary
+*.webp    binary
