@@ -95,7 +95,7 @@ At host build, `AddDomainServices` runs an assembly scanner that enumerates ever
 **already-loaded, non-excluded** assembly in the AppDomain and reflection-registers:
 
 - `IOperationHandler<>` / `IOperationHandler<,>` → **transient**
-- `INotificationHandler<>` → transient
+- `IDomainEventHandler<>` → transient
 - `IValidator<>` (FluentValidation validators, excluding authorizers) → transient
 - `IAuthorizer<>` (your `AuthorizerBase<T>` subclasses) → transient
 - `IAuthorizationConstraint`, `IPolicyValidator` → transient
