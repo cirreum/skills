@@ -301,6 +301,51 @@ Prefer (a) in handlers you write; (b) is legitimate and relies on the documented
 - `builder.AddPersistence()` — config-driven (appsettings); or `builder.AddCosmosDb(serviceKey, settings, ...)`
   for explicit wiring. Cosmos repository lifetime is `Scoped` (Singleton is rejected).
 
+## The application user
+
+The **application user** is the app's own per-caller record — a class implementing
+`IApplicationUser` (`IsEnabled`, `Roles`; add `IOwnedApplicationUser` for an `OwnerId`
+dimension). It is resolved per authenticated caller and surfaces as
+`context.ApplicationUser` in authorizers and `IUserState.GetApplicationUser<TUser>()`
+everywhere else. A record reporting `IsEnabled = false` is denied by the authorization
+pipeline's preflight gate on **every** authorizable operation.
+
+**Server side** — implement `IApplicationUserResolver` (load the record from your store by
+external user id) and register it on the authentication builder:
+
+```csharp
+builder.AddAuthentication(auth => {
+    auth.AddApplicationUserResolver<MyUserResolver>();
+});
+```
+
+That registration also auto-maps the framework's bootstrap endpoint,
+`GET /_cirreum/application-user` — no `Map*` call to make. It returns the **caller's own**
+record, requires authentication and nothing else (it never dispatches through the operation
+pipeline, so even a disabled caller receives the record saying so), and returns `204` for a
+caller with no record. The resolver's return type crosses the wire to the browser — treat it
+as a client-facing contract and return only what a client may see.
+
+**Blazor WebAssembly side** — do **not** write a client-side resolver. Register the user type
+and the server's base URI; the framework fetches the record from the bootstrap endpoint during
+initialization (riding the standard remote-service token pipeline):
+
+```csharp
+builder.AddAuthentication(auth => {
+    auth.AddApplicationUser<MyUser>(new Uri("https://api.example.com/"));  // Msal/Oidc builders
+});
+// or directly: builder.AddApplicationUser<MyUser>(serviceUri);
+```
+
+`MyUser` must be (or deserialize from) the type the server resolver returns. A `204` maps to a
+null application user — "no record" and "disabled record" are distinct states, and the router
+renders `NotProvisioned` vs `Disabled` accordingly.
+
+> Legacy note: client-side `AddApplicationUserResolver<TResolver>()` (on the client builder and
+> the Msal/Oidc wrappers) was **removed** in `Cirreum.Runtime.Wasm` 2.0.0. A client-side
+> resolver called the app's own authorizable operations, so a disabled caller could never
+> receive the record meant to tell them so. Only the server-side registration survives.
+
 ## Write endpoints & partial updates
 
 `api.MapPost/MapPut/MapPatch/MapDelete` all work (standard ASP.NET Core routing). Two common shapes:
