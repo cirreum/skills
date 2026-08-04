@@ -341,6 +341,24 @@ builder.AddAuthentication(auth => {
 null application user — "no record" and "disabled record" are distinct states, and the router
 renders `NotProvisioned` vs `Disabled` accordingly.
 
+**Routing states** — `AppRouteView` (namespace `Cirreum.Components`; the drop-in replacement
+for `AuthorizeRouteView` inside the `Router`'s `<Found>` block) drives its state machine off
+the registration above. All four fragments are optional — built-in defaults render otherwise:
+
+```razor
+<AppRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)">
+    <NotProvisioned> @* authenticated, but no application account (the endpoint's 204) *@ </NotProvisioned>
+    <Disabled>       @* account exists but IsEnabled is false *@ </Disabled>
+    <NotAuthorized>  @* authenticated, but lacks the route's authorization policy *@ </NotAuthorized>
+    <Authorizing>    @* while route authorization resolves *@ </Authorizing>
+</AppRouteView>
+```
+
+The state fragments use **bare state names** (Blazor's `Authorized`/`NotFound` idiom) —
+`NotAuthorized` and `Authorizing` match the `AuthorizeRouteView` parameters they forward to.
+There are no `...Content`-suffixed variants. Inside a fragment, read the typed user through
+live state: `@inject IUserState` + `UserState.GetApplicationUser<MyUser>()`.
+
 > Legacy note: client-side `AddApplicationUserResolver<TResolver>()` (on the client builder and
 > the Msal/Oidc wrappers) was **removed** in `Cirreum.Runtime.Wasm` 2.0.0. A client-side
 > resolver called the app's own authorizable operations, so a disabled caller could never
