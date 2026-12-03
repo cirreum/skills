@@ -14,7 +14,7 @@
       "name": "cirreum",
       "displayName": "Cirreum",
       "description": "Build applications with the Cirreum .NET framework — domain concepts, the operation/handler/Result shape, and persistence with IRepository.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./plugins/cirreum",
       "author": {
         "name": "Cirreum"

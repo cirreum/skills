@@ -1,7 +1,7 @@
 {
   "name": "cirreum",
   "description": "Build applications with the Cirreum .NET framework — domain concepts (operations, handlers, Result), validation, authorization, host bootstrap, and persistence with IRepository.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Cirreum"
   },
