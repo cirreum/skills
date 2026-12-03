@@ -64,7 +64,8 @@ public record OrderEntity(
 
 **Required elements:**
 
-1. `[Container("name")]` — Cosmos container name. One container per entity type.
+1. `[Container("name")]` — Cosmos container name. Normally one container per entity
+   type; to put several types in one container see [Sharing a Container](#sharing-a-container).
 2. `[PartitionKeyPath("/jsonPath")]` — JSON path to the partition key property.
    Defaults to `"/id"` if omitted.
 3. Inherit from `Entity` or `SoftDeleteEntity`.
@@ -123,6 +124,83 @@ public record DocumentEntity(
 
 Path auto-derivation checks `[JsonPropertyName]` first, then camelCases the C#
 property name.
+
+### Time to Live
+
+Requires `Cirreum.Persistence.Azure` 4.1.0 or later (`Cirreum.Persistence.NoSql` 1.1.0).
+Earlier versions never wrote `ttl` to the document.
+
+Cosmos expiry has two parts: a **container** setting and an optional **per-item**
+value. The per-item value is ignored unless time-to-live is on for the container.
+
+**Per item** — `TimeToLive` on any `ITimeToLiveEntity` (`Entity` and
+`SoftDeleteEntity` both are). It counts from the item's last write.
+
+```csharp
+entity.TimeToLive = TimeSpan.FromDays(30);      // expire 30 days after the last write
+entity.TimeToLive = Timeout.InfiniteTimeSpan;   // never expire, even with a container default
+entity.TimeToLive = null;                       // use the container default
+```
+
+Any other value under one second throws `ArgumentOutOfRangeException`.
+
+**Per container** — decided by the entity type when the container is created:
+
+| Entity declares                                    | Container time-to-live          |
+|----------------------------------------------------|---------------------------------|
+| `[DefaultTimeToLive(...)]` (any entity)            | On, with that default           |
+| `ITimeToLiveEntity`, no attribute                  | On, no default (items opt in)   |
+| Neither                                            | Off                             |
+
+```csharp
+[Container("audit")]
+[PartitionKeyPath("/tenantId")]
+[DefaultTimeToLive(days: 730)]
+public record AuditEntity(string TenantId, string Action) : Entity {
+    protected override string GetPartitionKeyValue() => this.TenantId;
+}
+```
+
+`[DefaultTimeToLive]` takes `days`, `hours`, `minutes` and `seconds`, which are
+summed; the total must be at least one second.
+
+**The container setting is applied only when Cirreum creates the container** — that
+is, with automatic resource creation enabled and the container not yet existing. An
+existing container is never modified; a difference is logged on first use. To change
+or remove a default on an existing container, update the container yourself (and
+remove the attribute if removing the default). Setting a default on an existing
+container is retroactive: items whose last write is older than the default are
+deleted.
+
+### Sharing a Container
+
+When several entity types live in one container, declare the container **once on a
+shared abstract base record**. Container attributes are inherited, so every derived
+type resolves to the same settings.
+
+```csharp
+[Container("messages")]
+[PartitionKeyPath("/recipientId")]
+[DefaultTimeToLive(days: 730)]
+public abstract record MessageEntity(string RecipientId) : Entity {
+    protected override string GetPartitionKeyValue() => this.RecipientId;
+}
+
+public record SmsMessageEntity(string RecipientId, string PhoneNumber)
+    : MessageEntity(RecipientId);
+
+public record EmailMessageEntity(string RecipientId, string EmailAddress)
+    : MessageEntity(RecipientId);
+```
+
+Do not repeat `[Container]` with the same name on unrelated types. With automatic
+resource creation enabled, entity types that map to the same container must agree on
+partition key path, unique keys, indexing policy and time-to-live; if they differ,
+the first use of the second type throws `InvalidOperationException` naming both types
+and the settings that differ. Property-level `[UniqueKey]` and index attributes count
+too, so put those on the base record's properties, not on one derived type. Note
+that an `Entity`-derived type and a type that is
+not an `ITimeToLiveEntity` differ on time-to-live.
 
 ---
 
