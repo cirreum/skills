@@ -7,7 +7,7 @@ name: compile-guard
 #
 # A red build means one of two things:
 #   1. a change to the sample (or the skill examples it mirrors) uses an API that isn't real, or
-#   2. a newer Cirreum package (packages float within major 1 via `1.*`) changed the API surface.
+#   2. a newer Cirreum package (each package floats within its major, e.g. `1.*`, `2.*`) changed the API surface.
 # Either way, the docs need attention.
 
 on:
@@ -30,7 +30,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Restore (floats to latest Cirreum 1.x)
+      - name: Restore (floats to the latest Cirreum release within each pinned major)
         run: dotnet restore samples/CompileGuard/CompileGuard.slnx
 
       - name: Build (drift guard)
