@@ -251,10 +251,7 @@ that is handled by `AddPersistence()` / `AddCosmosDb(...)`, not per-entity code.
 
 ```csharp
 using Cirreum.Conductor;
-using Cirreum.Runtime;
-using Cirreum.Runtime.Extensions;        // MapApiEndpoints
-using Microsoft.Extensions.Hosting;      // AddAuthentication
-using Microsoft.AspNetCore.Hosting;      // AddPersistence
+using Cirreum.Runtime;                   // DomainApplication, AddAuthentication, AddPersistence, MapApiEndpoints
 using MyApp.Domain;
 using MyApp.Domain.Customers;
 

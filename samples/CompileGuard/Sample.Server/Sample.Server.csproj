@@ -6,9 +6,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Cirreum.Runtime.Authentication" Version="1.*" />
-    <PackageReference Include="Cirreum.Runtime.Persistence.Azure" Version="1.*" />
-    <PackageReference Include="Cirreum.Runtime.Server" Version="1.*" />
+    <PackageReference Include="Cirreum.Runtime.Authentication" Version="2.*" />
+    <PackageReference Include="Cirreum.Runtime.Persistence.Azure" Version="2.*" />
+    <PackageReference Include="Cirreum.Runtime.Server" Version="2.*" />
   </ItemGroup>
 
   <PropertyGroup>

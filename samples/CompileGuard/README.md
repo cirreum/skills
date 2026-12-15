@@ -12,7 +12,7 @@ wrong namespace for `MapApiEndpoints`).
 ## What a red build means
 
 1. A change to this sample (or the skill examples it mirrors) uses an API that isn't real, **or**
-2. a newer Cirreum package changed the API surface — the packages float within major 1 (`1.*`),
+2. a newer Cirreum package changed the API surface — each package floats within its major (`1.*`, `2.*`),
    so the weekly build tracks the latest release.
 
 Either way, the skill docs need updating.

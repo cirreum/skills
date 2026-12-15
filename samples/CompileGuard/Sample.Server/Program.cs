@@ -1,8 +1,5 @@
 using Cirreum.Conductor;
 using Cirreum.Runtime;
-using Cirreum.Runtime.Extensions;
-using Microsoft.Extensions.Hosting;
-using Microsoft.AspNetCore.Hosting;
 using Sample.Domain;
 using Sample.Domain.Customers;
 
