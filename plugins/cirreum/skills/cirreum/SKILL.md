@@ -18,7 +18,7 @@ description: >
 
 Cirreum is an opinionated .NET application framework. You define your **domain** once —
 models, operations, validation, authorization — and run it across ASP.NET Core, Blazor
-WebAssembly, Azure Functions, and background workers. Business logic never depends on the
+WebAssembly, and console applications. Business logic never depends on the
 host.
 
 **Targets Cirreum v1.0** (packages on nuget.org/profiles/cirreum). The names and signatures

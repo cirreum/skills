@@ -11,7 +11,7 @@ framework. Read by Codex, Cursor, Gemini CLI, and other tools that honor `AGENTS
 ## Mental model
 
 Cirreum is domain-first: define your operations, validation, authorization, and error handling
-once, then run them across ASP.NET Core, Blazor WebAssembly, Azure Functions, and workers. A
+once, then run them across ASP.NET Core, Blazor WebAssembly, and console applications. A
 **domain** is pure (depends only on Cirreum contracts + FluentValidation) and holds four kinds of
 thing:
 

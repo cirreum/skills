@@ -13,8 +13,8 @@ how to build applications with [Cirreum](https://github.com/cirreum). Point your
 these and it writes idiomatic, compiling Cirreum code instead of guessing at the API.
 
 Cirreum is a domain-first framework: you define your operations, validation, authorization, and
-error handling once and run them across ASP.NET Core, Blazor WebAssembly, Azure Functions, and
-background workers. That uniformity is exactly what makes it legible to an AI — these skills
+error handling once and run them across ASP.NET Core, Blazor WebAssembly, and console
+applications. That uniformity is exactly what makes it legible to an AI — these skills
 capture the shape so your assistant can target it.
 
 ## What's inside
